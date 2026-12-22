@@ -99,10 +99,11 @@ Your client discovers the OAuth endpoints automatically from
 | `mcp:write:high` | State-changing writes, such as scheduling or dispatching a job or sending an invoice |
 | `mcp:proposals:write` | Proposal generation and delivery |
 
-Higher-risk write tools are approval-gated: the tool returns an
-`approval-required` result first, and the action only runs once you approve it
-in the DrillerDB console. Nothing that contacts a customer or moves money
-happens without an explicit confirmation.
+Every write tool is approval-gated, the low-risk ones included: the tool
+returns an `approval-required` result first, and the action only runs once
+you approve it in DrillerDB. Read tools run without approval. Nothing that
+changes your data, contacts a customer or moves money happens without an
+explicit confirmation.
 
 ---
 
@@ -126,11 +127,12 @@ is collected, used, and retained.
 
 ## Tool catalog
 
-### Read tools (37)
+### Read tools (41)
 
 | Tool | Title |
 |------|-------|
 | `ar_aging_report` | Accounts Receivable Aging Report |
+| `count_projects` | Count Projects |
 | `customer_ltv_report` | Customer Lifetime Value Report |
 | `get_communication_detail` | Get Communication Detail |
 | `get_company_proposal_habits` | Get Company Proposal Habits |
@@ -139,7 +141,9 @@ is collected, used, and retained.
 | `get_geology_at_location` | Get Geology at Location |
 | `get_invoice_detail` | Get Invoice Detail |
 | `get_job_profitability` | Get Job Profitability |
+| `get_license_status` | Check Licenses & Renewals |
 | `get_maintenance_due` | Get Maintenance Due |
+| `get_my_last_job` | Get My Last Job |
 | `get_project_compliance_status` | Get Project Compliance Status |
 | `get_project_detail` | Get Project Detail |
 | `get_project_financials` | Get Project Financials |
@@ -158,6 +162,7 @@ is collected, used, and retained.
 | `list_invoices` | List Invoices |
 | `list_my_projects` | List My Projects |
 | `list_project_files` | List Project Files |
+| `list_project_photos` | List Project Photos |
 | `list_projects_by_customer` | List Projects by Customer |
 | `list_proposals` | List Proposals |
 | `list_timecards` | List Timecards |
@@ -168,18 +173,25 @@ is collected, used, and retained.
 | `run_report` | Run Report |
 | `total_billed_by_contact` | Total Billed by Contact |
 
-### Write tools (8)
+### Write tools (14)
 
 | Tool | Title | Scope | Approval-gated |
 |------|-------|-------|:--------------:|
-| `attach_note_to_project` | Attach Note to Project | `mcp:write:low` | no |
+| `attach_note_to_project` | Attach Note to Project | `mcp:write:low` | yes |
+| `create_contact` | Create Contact | `mcp:write:low` | yes |
+| `create_estimate_draft` | Create Estimate Draft | `mcp:write:high` | yes |
+| `create_project` | Create Project | `mcp:write:low` | yes |
+| `create_work_order` | Create Work Order | `mcp:write:high` | yes |
 | `dispatch_project` | Dispatch Project | `mcp:write:high` | yes |
 | `import_vendor_invoice` | Import Vendor Invoice | `mcp:write:high` | yes |
-| `plan_crew_route` | Plan Crew Route | `mcp:write:low` | no |
+| `plan_crew_route` | Plan Crew Route | `mcp:write:low` | yes |
 | `schedule_project` | Schedule Project | `mcp:write:high` | yes |
 | `send_invoice` | Send Invoice | `mcp:write:high` | yes |
-| `submit_field_report` | Submit Field Report | `mcp:write:low` | no |
+| `submit_field_report` | Submit Field Report | `mcp:write:low` | yes |
+| `update_contact` | Update Contact | `mcp:write:low` | yes |
+| `update_project_details` | Update Project Details | `mcp:write:low` | yes |
 | `update_project_status` | Update Project Status | `mcp:write:high` | yes |
+
 All tools declare `openWorldHint: false` — each one operates only on the calling
 company's own DrillerDB tenant data.
 
